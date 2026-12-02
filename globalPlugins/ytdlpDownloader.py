@@ -401,7 +401,7 @@ class DownloadDialog(wx.Dialog):
 			if returnCode == 0 and not isUpdate:
 				wx.CallAfter(self.finishDownload)
 			elif returnCode == 0:
-				wx.CallAfter(self.setStatus, _("yt-dlp güncellemesi tamamlandı."), 100)
+				wx.CallAfter(self.finishUpdate)
 			else:
 				message = _("Güncelleme tamamlanamadı.") if isUpdate else _("İndirme başarısız oldu.")
 				wx.CallAfter(self.showProcessError, message, errorLines)
@@ -455,10 +455,16 @@ class DownloadDialog(wx.Dialog):
 		wx.MessageBox(message + "\n\n" + detail, _("İşlem başarısız"), wx.OK | wx.ICON_ERROR, self)
 
 	def finishDownload(self):
+		self.showCompletion(_("İndirme tamamlandı."))
+
+	def finishUpdate(self):
+		self.showCompletion(_("yt-dlp güncellemesi tamamlandı."))
+
+	def showCompletion(self, message):
 		if self.closed:
 			return
-		self.setStatus(_("İndirme tamamlandı."), 100)
-		wx.MessageBox(_("İndirme tamamlandı."), _("Tamamlandı"), wx.OK | wx.ICON_INFORMATION, self)
+		self.setStatus(message, 100)
+		wx.MessageBox(message, _("Tamamlandı"), wx.OK | wx.ICON_INFORMATION, self)
 
 	def isProcessRunning(self):
 		return self.process is not None and self.process.poll() is None

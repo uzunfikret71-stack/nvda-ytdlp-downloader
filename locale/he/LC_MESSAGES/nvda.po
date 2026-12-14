@@ -1,0 +1,208 @@
+# Hebrew translations for ytdlpDownloader.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the ytdlpDownloader
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ytdlpDownloader 1.2.6\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-14 08:35+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Eran Uzan\n"
+"Language: he\n"
+"Language-Team: he <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Video ve Ses İndirici"
+msgstr "מוריד וידאו ואודיו"
+
+msgid "Video veya oynatma listesi adresi:"
+msgstr "כתובת הווידאו או הפלייליסט:"
+
+msgid "İndirme türü"
+msgstr "סוג ההורדה"
+
+msgid "Video olarak indir"
+msgstr "הורד כווידאו"
+
+msgid "Ses olarak indir"
+msgstr "הורד כאודיו"
+
+msgid "Video biçimi:"
+msgstr "פורמט וידאו:"
+
+msgid "En iyi video (mp4 tercih et)"
+msgstr "הווידאו הטוב ביותר, בעדיפות ל־mp4"
+
+msgid "En iyi video (orijinal)"
+msgstr "הווידאו הטוב ביותר, בפורמט המקורי"
+
+msgid "Ses biçimi:"
+msgstr "פורמט אודיו:"
+
+msgid "En iyi ses (webm hariç)"
+msgstr "האודיו הטוב ביותר, ללא webm"
+
+msgid "En iyi ses (orijinal)"
+msgstr "האודיו הטוב ביותר, בפורמט המקורי"
+
+msgid "Ses dosyası seçenekleri"
+msgstr "אפשרויות לקובץ האודיו"
+
+msgid "Başlık, sanatçı ve benzeri medya bilgilerini dosyaya ekle"
+msgstr "הוסף לקובץ מידע מדיה: כותרת, אמן וכדומה"
+
+msgid "Video küçük resmini ses dosyasına kapak görseli olarak ekle"
+msgstr "הטמע את התמונה הממוזערת של הווידאו כתמונת עטיפה בקובץ האודיו"
+
+msgid "Klasör seç..."
+msgstr "בחר תיקייה..."
+
+msgid "İndirilecek klasör:"
+msgstr "תיקיית היעד להורדה:"
+
+msgid "İşlem durumu"
+msgstr "מצב הפעולה"
+
+msgid "Hazır"
+msgstr "מוכן"
+
+msgid "İndirmeyi başlat"
+msgstr "התחל הורדה"
+
+msgid "yt-dlp güncelle"
+msgstr "עדכן את yt-dlp"
+
+msgid "Kapat"
+msgstr "סגור"
+
+msgid "İndirilecek klasörü seç"
+msgstr "בחר את תיקיית היעד להורדה"
+
+msgid "Başka bir işlem devam ediyor."
+msgstr "פעולה אחרת מתבצעת כעת."
+
+msgid "İşlem sürüyor"
+msgstr "פעולה מתבצעת"
+
+msgid "yt-dlp.exe bulunamadı."
+msgstr "הקובץ yt-dlp.exe לא נמצא."
+
+msgid ""
+"yt-dlp güncellenecek ve bu işlem internet bağlantısı kullanacaktır. Devam"
+" etmek istiyor musunuz?"
+msgstr "‏yt-dlp יעודכן, והפעולה תשתמש בחיבור לאינטרנט. האם להמשיך?"
+
+msgid "yt-dlp güncelleniyor..."
+msgstr "מעדכן את yt-dlp..."
+
+#, python-format
+msgid "yt-dlp güncel: %s"
+msgstr "‏yt-dlp מעודכן: %s"
+
+#, python-format
+msgid "Yeni bir yt-dlp sürümü mevcut: %s (yüklü: %s). Şimdi güncellensin mi?"
+msgstr "קיימת גרסה חדשה של yt-dlp: %s (המותקנת: %s). לעדכן כעת?"
+
+msgid "yt-dlp güncellemesi mevcut"
+msgstr "קיים עדכון ל-yt-dlp"
+
+msgid "Lütfen indirilecek video veya oynatma listesi adresini yazın."
+msgstr "נא להזין את כתובת הווידאו או הפלייליסט להורדה."
+
+msgid "Eksik bilgi"
+msgstr "מידע חסר"
+
+msgid "Lütfen Klasör seç düğmesiyle hedef klasörü seçin."
+msgstr "נא לבחור את תיקיית היעד באמצעות הכפתור 'בחר תיקייה'."
+
+msgid "Seçilen hedef klasör bulunamadı."
+msgstr "תיקיית היעד שנבחרה לא נמצאה."
+
+#, python-format
+msgid "Eksik bağımlılık: %s"
+msgstr "רכיבים חסרים: %s"
+
+msgid "Eksik bağımlılık"
+msgstr "רכיבים חסרים"
+
+msgid "İndirme başlatılıyor..."
+msgstr "מתחיל בהורדה..."
+
+msgid "Güncelleme tamamlanamadı."
+msgstr "העדכון לא הושלם."
+
+msgid "İndirme başarısız oldu."
+msgstr "ההורדה נכשלה."
+
+msgid "İşlem başlatılamadı."
+msgstr "לא ניתן היה להתחיל את הפעולה."
+
+#, python-format
+msgid "Kalan süre: %s"
+msgstr "זמן שנותר: %s"
+
+#, python-format
+msgid "İndiriliyor: yüzde %d"
+msgstr "מוריד: %d אחוז"
+
+msgid "Video ve ses birleştiriliyor..."
+msgstr "ממזג וידאו ואודיו..."
+
+msgid "Ses dönüştürülüyor..."
+msgstr "ממיר את האודיו..."
+
+msgid "Video dönüştürülüyor..."
+msgstr "ממיר את הווידאו..."
+
+msgid "Medya bilgileri ekleniyor..."
+msgstr "מוסיף מידע מדיה..."
+
+msgid "Kapak görseli ekleniyor..."
+msgstr "מוסיף תמונת עטיפה..."
+
+msgid "Bu adres yt-dlp tarafından desteklenmiyor."
+msgstr "הכתובת הזאת אינה נתמכת על ידי yt-dlp."
+
+msgid "İçerik kullanılamıyor veya seçilen biçim bulunamadı."
+msgstr "התוכן אינו זמין, או שהפורמט שנבחר לא נמצא."
+
+msgid "Bu içerik oturum açma veya erişim izni gerektiriyor."
+msgstr "התוכן הזה מחייב התחברות או הרשאת גישה."
+
+msgid "Ağ bağlantısı kurulamadı. İnternet bağlantınızı kontrol edin."
+msgstr "לא נוצר חיבור לרשת. בדוק את החיבור לאינטרנט."
+
+msgid "Adresi, internet bağlantısını ve seçilen biçimi kontrol edin."
+msgstr "בדוק את הכתובת, את החיבור לאינטרנט ואת הפורמט שנבחר."
+
+msgid "İşlem başarısız"
+msgstr "הפעולה נכשלה"
+
+msgid "İndirme tamamlandı."
+msgstr "ההורדה הושלמה."
+
+msgid "yt-dlp güncellemesi tamamlandı."
+msgstr "עדכון yt-dlp הושלם."
+
+msgid "Tamamlandı"
+msgstr "הושלם"
+
+msgid ""
+"Bir işlem devam ediyor. İşlemi durdurup pencereyi kapatmak istiyor "
+"musunuz?"
+msgstr "פעולה מתבצעת כעת. האם לעצור אותה ולסגור את החלון?"
+
+msgid "Video veya ses indir..."
+msgstr "הורדת וידאו או אודיו..."
+
+msgid "Video ve Ses İndirici penceresini açar"
+msgstr "פותח את חלון הורדת הווידאו והאודיו"
+

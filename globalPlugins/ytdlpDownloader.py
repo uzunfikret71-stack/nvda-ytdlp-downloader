@@ -2,6 +2,7 @@
 # ytdlpDownloader: NVDA add-on for downloading video and audio with yt-dlp.
 # Copyright (C) 2026 Fikret Uzun
 # Licensed under the GNU General Public License version 2 or later.
+# Hebrew translation: Eran Uzan (ערן אוזן), 2026.
 
 import os
 import json
@@ -15,12 +16,27 @@ import addonHandler
 import config
 import globalPluginHandler
 import gui
+import languageHandler
+import ui
 import scriptHandler
 import wx
 from logHandler import log
 
 
 addonHandler.initTranslation()
+
+# Preserve the original Hebrew catalog and its Turkish message identifiers.
+_nvdaTranslate = _
+_HEBREW_LEGACY_IDS = {'Video and Audio Downloader': 'Video ve Ses İndirici', 'Video or playlist URL:': 'Video veya oynatma listesi adresi:', 'Download type': 'İndirme türü', 'Download as video': 'Video olarak indir', 'Download as audio': 'Ses olarak indir', 'Video format:': 'Video biçimi:', 'Best video (prefer mp4)': 'En iyi video (mp4 tercih et)', 'Best video (original)': 'En iyi video (orijinal)', 'Audio format:': 'Ses biçimi:', 'Best audio (excluding webm)': 'En iyi ses (webm hariç)', 'Best audio (original)': 'En iyi ses (orijinal)', 'Audio file options': 'Ses dosyası seçenekleri', 'Add media metadata such as title and artist to the file': 'Başlık, sanatçı ve benzeri medya bilgilerini dosyaya ekle', 'Embed the video thumbnail as cover art in the audio file': 'Video küçük resmini ses dosyasına kapak görseli olarak ekle', 'Select folder...': 'Klasör seç...', 'Download folder:': 'İndirilecek klasör:', 'Operation status': 'İşlem durumu', 'Ready': 'Hazır', 'Start download': 'İndirmeyi başlat', 'Update yt-dlp': 'yt-dlp güncelle', 'Close': 'Kapat', 'Select download folder': 'İndirilecek klasörü seç', 'Another operation is in progress.': 'Başka bir işlem devam ediyor.', 'Operation in progress': 'İşlem sürüyor', 'yt-dlp.exe not found.': 'yt-dlp.exe bulunamadı.', 'yt-dlp will be updated using your internet connection. Do you want to continue?': 'yt-dlp güncellenecek ve bu işlem internet bağlantısı kullanacaktır. Devam etmek istiyor musunuz?', 'Updating yt-dlp...': 'yt-dlp güncelleniyor...', 'yt-dlp is up to date: %s': 'yt-dlp güncel: %s', 'A new yt-dlp version is available: %s (installed: %s). Update now?': 'Yeni bir yt-dlp sürümü mevcut: %s (yüklü: %s). Şimdi güncellensin mi?', 'yt-dlp update available': 'yt-dlp güncellemesi mevcut', 'Please enter the URL of the video or playlist to download.': 'Lütfen indirilecek video veya oynatma listesi adresini yazın.', 'Missing information': 'Eksik bilgi', 'Please select the destination folder using the Select folder button.': 'Lütfen Klasör seç düğmesiyle hedef klasörü seçin.', 'The selected destination folder was not found.': 'Seçilen hedef klasör bulunamadı.', 'Missing dependency: %s': 'Eksik bağımlılık: %s', 'Missing dependency': 'Eksik bağımlılık', 'Starting download...': 'İndirme başlatılıyor...', 'The update could not be completed.': 'Güncelleme tamamlanamadı.', 'Download failed.': 'İndirme başarısız oldu.', 'The operation could not be started.': 'İşlem başlatılamadı.', 'Time remaining: %s': 'Kalan süre: %s', 'Downloading: %d percent': 'İndiriliyor: yüzde %d', 'Merging video and audio...': 'Video ve ses birleştiriliyor...', 'Converting audio...': 'Ses dönüştürülüyor...', 'Converting video...': 'Video dönüştürülüyor...', 'Adding media metadata...': 'Medya bilgileri ekleniyor...', 'Embedding cover art...': 'Kapak görseli ekleniyor...', 'This URL is not supported by yt-dlp.': 'Bu adres yt-dlp tarafından desteklenmiyor.', 'The content is unavailable or the selected format was not found.': 'İçerik kullanılamıyor veya seçilen biçim bulunamadı.', 'This content requires login or access permission.': 'Bu içerik oturum açma veya erişim izni gerektiriyor.', 'Could not establish a network connection. Check your internet connection.': 'Ağ bağlantısı kurulamadı. İnternet bağlantınızı kontrol edin.', 'Check the URL, internet connection and selected format.': 'Adresi, internet bağlantısını ve seçilen biçimi kontrol edin.', 'Operation failed': 'İşlem başarısız', 'Download completed.': 'İndirme tamamlandı.', 'yt-dlp update completed.': 'yt-dlp güncellemesi tamamlandı.', 'Completed': 'Tamamlandı', 'An operation is in progress. Do you want to stop it and close the window?': 'Bir işlem devam ediyor. İşlemi durdurup pencereyi kapatmak istiyor musunuz?', 'Download video or audio...': 'Video veya ses indir...', 'Opens the Video and Audio Downloader window': 'Video ve Ses İndirici penceresini açar'}
+
+def _(message):
+	lang = languageHandler.getLanguage().replace("-", "_").split("_")[0].lower()
+	if lang in ("he", "iw"):
+		legacy = _HEBREW_LEGACY_IDS.get(message, message)
+		translated = _nvdaTranslate(legacy)
+		return message if translated == legacy else translated
+	return _nvdaTranslate(message)
+
 
 ADDON_DIR = os.path.dirname(os.path.dirname(__file__))
 BIN_DIR = os.path.join(ADDON_DIR, "bin")
@@ -57,7 +73,7 @@ def saveOutputDirectory(path):
 
 class DownloadDialog(wx.Dialog):
 	def __init__(self, parent, onDestroyed=None):
-		super().__init__(parent, title=_("Video ve Ses İndirici"), size=(660, 520))
+		super().__init__(parent, title=_("Video and Audio Downloader"), size=(660, 520))
 		self.process = None
 		self.worker = None
 		self.closed = False
@@ -65,94 +81,99 @@ class DownloadDialog(wx.Dialog):
 		self._onDestroyed = onDestroyed
 
 		panel = wx.Panel(self)
-		mainSizer = wx.BoxSizer(wx.VERTICAL)
+		panel.Freeze()
+		try:
+			mainSizer = wx.BoxSizer(wx.VERTICAL)
 
-		mainSizer.Add(wx.StaticText(panel, label=_("Video veya oynatma listesi adresi:")), 0, wx.ALL, 8)
-		self.urlCtrl = wx.TextCtrl(panel)
-		mainSizer.Add(self.urlCtrl, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+			mainSizer.Add(wx.StaticText(panel, label=_("Video or playlist URL:")), 0, wx.ALL, 8)
+			self.urlCtrl = wx.TextCtrl(panel)
+			mainSizer.Add(self.urlCtrl, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
 
-		typeBox = wx.StaticBoxSizer(wx.StaticBox(panel, label=_("İndirme türü")), wx.VERTICAL)
-		self.videoRadio = wx.RadioButton(panel, label=_("Video olarak indir"), style=wx.RB_GROUP)
-		self.audioRadio = wx.RadioButton(panel, label=_("Ses olarak indir"))
-		typeBox.Add(self.videoRadio, 0, wx.ALL, 6)
-		typeBox.Add(self.audioRadio, 0, wx.ALL, 6)
-		mainSizer.Add(typeBox, 0, wx.EXPAND | wx.ALL, 8)
+			typeBox = wx.StaticBoxSizer(wx.StaticBox(panel, label=_("Download type")), wx.VERTICAL)
+			self.videoRadio = wx.RadioButton(panel, label=_("Download as video"), style=wx.RB_GROUP)
+			self.audioRadio = wx.RadioButton(panel, label=_("Download as audio"))
+			typeBox.Add(self.videoRadio, 0, wx.ALL, 6)
+			typeBox.Add(self.audioRadio, 0, wx.ALL, 6)
+			mainSizer.Add(typeBox, 0, wx.EXPAND | wx.ALL, 8)
 
-		formatSizer = wx.FlexGridSizer(2, 2, 8, 8)
-		formatSizer.AddGrowableCol(1, 1)
-		formatSizer.Add(wx.StaticText(panel, label=_("Video biçimi:")), 0, wx.ALIGN_CENTER_VERTICAL)
-		self.videoFormat = wx.Choice(
-			panel,
-			choices=[
-				_("En iyi video (mp4 tercih et)"),
-				_("En iyi video (orijinal)"),
-				"mp4",
-				"mkv",
-				"webm",
-			],
-		)
-		self.videoFormat.SetSelection(0)
-		formatSizer.Add(self.videoFormat, 1, wx.EXPAND)
-		formatSizer.Add(wx.StaticText(panel, label=_("Ses biçimi:")), 0, wx.ALIGN_CENTER_VERTICAL)
-		self.audioFormat = wx.Choice(
-			panel,
-			choices=[
-				_("En iyi ses (webm hariç)"),
-				_("En iyi ses (orijinal)"),
-				"mp3",
-				"m4a",
-				"flac",
-				"wav",
-			],
-		)
-		self.audioFormat.SetSelection(0)
-		formatSizer.Add(self.audioFormat, 1, wx.EXPAND)
-		mainSizer.Add(formatSizer, 0, wx.EXPAND | wx.ALL, 8)
+			formatSizer = wx.FlexGridSizer(2, 2, 8, 8)
+			formatSizer.AddGrowableCol(1, 1)
+			formatSizer.Add(wx.StaticText(panel, label=_("Video format:")), 0, wx.ALIGN_CENTER_VERTICAL)
+			self.videoFormat = wx.Choice(
+				panel,
+				choices=[
+					_("Best video (prefer mp4)"),
+					_("Best video (original)"),
+					"mp4",
+					"mkv",
+					"webm",
+				],
+			)
+			self.videoFormat.SetSelection(0)
+			formatSizer.Add(self.videoFormat, 1, wx.EXPAND)
+			formatSizer.Add(wx.StaticText(panel, label=_("Audio format:")), 0, wx.ALIGN_CENTER_VERTICAL)
+			self.audioFormat = wx.Choice(
+				panel,
+				choices=[
+					_("Best audio (excluding webm)"),
+					_("Best audio (original)"),
+					"mp3",
+					"m4a",
+					"flac",
+					"wav",
+				],
+			)
+			self.audioFormat.SetSelection(0)
+			formatSizer.Add(self.audioFormat, 1, wx.EXPAND)
+			mainSizer.Add(formatSizer, 0, wx.EXPAND | wx.ALL, 8)
 
-		self.audioOptionsBox = wx.StaticBoxSizer(
-			wx.StaticBox(panel, label=_("Ses dosyası seçenekleri")), wx.VERTICAL
-		)
-		self.metadataCheck = wx.CheckBox(
-			panel, label=_("Başlık, sanatçı ve benzeri medya bilgilerini dosyaya ekle")
-		)
-		self.thumbnailCheck = wx.CheckBox(
-			panel, label=_("Video küçük resmini ses dosyasına kapak görseli olarak ekle")
-		)
-		self.audioOptionsBox.Add(self.metadataCheck, 0, wx.ALL, 6)
-		self.audioOptionsBox.Add(self.thumbnailCheck, 0, wx.ALL, 6)
-		mainSizer.Add(self.audioOptionsBox, 0, wx.EXPAND | wx.ALL, 8)
+			self.audioOptionsBox = wx.StaticBoxSizer(
+				wx.StaticBox(panel, label=_("Audio file options")), wx.VERTICAL
+			)
+			self.metadataCheck = wx.CheckBox(
+				panel, label=_("Add media metadata such as title and artist to the file")
+			)
+			self.thumbnailCheck = wx.CheckBox(
+				panel, label=_("Embed the video thumbnail as cover art in the audio file")
+			)
+			self.audioOptionsBox.Add(self.metadataCheck, 0, wx.ALL, 6)
+			self.audioOptionsBox.Add(self.thumbnailCheck, 0, wx.ALL, 6)
+			mainSizer.Add(self.audioOptionsBox, 0, wx.EXPAND | wx.ALL, 8)
 
-		pathSizer = wx.BoxSizer(wx.HORIZONTAL)
-		self.outputCtrl = wx.TextCtrl(panel, value=getSavedOutputDirectory())
-		self.browseButton = wx.Button(panel, label=_("Klasör seç..."))
-		pathSizer.Add(self.outputCtrl, 1, wx.EXPAND | wx.RIGHT, 8)
-		pathSizer.Add(self.browseButton, 0)
-		mainSizer.Add(wx.StaticText(panel, label=_("İndirilecek klasör:")), 0, wx.LEFT | wx.RIGHT | wx.TOP, 8)
-		mainSizer.Add(pathSizer, 0, wx.EXPAND | wx.ALL, 8)
+			pathSizer = wx.BoxSizer(wx.HORIZONTAL)
+			self.outputCtrl = wx.TextCtrl(panel, value=getSavedOutputDirectory())
+			self.browseButton = wx.Button(panel, label=_("Select folder..."))
+			pathSizer.Add(self.outputCtrl, 1, wx.EXPAND | wx.RIGHT, 8)
+			pathSizer.Add(self.browseButton, 0)
+			mainSizer.Add(wx.StaticText(panel, label=_("Download folder:")), 0, wx.LEFT | wx.RIGHT | wx.TOP, 8)
+			mainSizer.Add(pathSizer, 0, wx.EXPAND | wx.ALL, 8)
 
-		statusBox = wx.StaticBoxSizer(wx.StaticBox(panel, label=_("İşlem durumu")), wx.VERTICAL)
-		self.statusLabel = wx.StaticText(panel, label=_("Hazır"))
-		self.progressGauge = wx.Gauge(panel, range=100)
-		self.detailLabel = wx.StaticText(panel, label="")
-		statusBox.Add(self.statusLabel, 0, wx.EXPAND | wx.ALL, 6)
-		statusBox.Add(self.progressGauge, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
-		statusBox.Add(self.detailLabel, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
-		mainSizer.Add(statusBox, 1, wx.EXPAND | wx.ALL, 8)
+			statusBox = wx.StaticBoxSizer(wx.StaticBox(panel, label=_("Operation status")), wx.VERTICAL)
+			self.statusLabel = wx.StaticText(panel, label=_("Ready"))
+			self.progressGauge = wx.Gauge(panel, range=100)
+			self.detailLabel = wx.StaticText(panel, label="")
+			statusBox.Add(self.statusLabel, 0, wx.EXPAND | wx.ALL, 6)
+			statusBox.Add(self.progressGauge, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
+			statusBox.Add(self.detailLabel, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
+			mainSizer.Add(statusBox, 1, wx.EXPAND | wx.ALL, 8)
 
-		buttonSizer = wx.StdDialogButtonSizer()
-		self.startButton = wx.Button(panel, wx.ID_OK, label=_("İndirmeyi başlat"))
-		self.updateButton = wx.Button(panel, label=_("yt-dlp güncelle"))
-		self.closeButton = wx.Button(panel, wx.ID_CANCEL, label=_("Kapat"))
-		buttonSizer.AddButton(self.startButton)
-		buttonSizer.AddButton(self.closeButton)
-		buttonSizer.Realize()
-		buttonRow = wx.BoxSizer(wx.HORIZONTAL)
-		buttonRow.Add(self.updateButton, 0, wx.RIGHT, 8)
-		buttonRow.AddStretchSpacer()
-		buttonRow.Add(buttonSizer, 0)
-		mainSizer.Add(buttonRow, 0, wx.EXPAND | wx.ALL, 8)
+			buttonSizer = wx.StdDialogButtonSizer()
+			self.startButton = wx.Button(panel, wx.ID_OK, label=_("Start download"))
+			self.updateButton = wx.Button(panel, label=_("Update yt-dlp"))
+			self.closeButton = wx.Button(panel, wx.ID_CANCEL, label=_("Close"))
+			buttonSizer.AddButton(self.startButton)
+			buttonSizer.AddButton(self.closeButton)
+			buttonSizer.Realize()
+			buttonRow = wx.BoxSizer(wx.HORIZONTAL)
+			buttonRow.Add(self.updateButton, 0, wx.RIGHT, 8)
+			buttonRow.AddStretchSpacer()
+			buttonRow.Add(buttonSizer, 0)
+			mainSizer.Add(buttonRow, 0, wx.EXPAND | wx.ALL, 8)
 
-		panel.SetSizer(mainSizer)
+			panel.SetSizer(mainSizer)
+		finally:
+			panel.Thaw()
+		self.CentreOnScreen()
 		self.Bind(wx.EVT_RADIOBUTTON, self.onTypeChanged, self.videoRadio)
 		self.Bind(wx.EVT_RADIOBUTTON, self.onTypeChanged, self.audioRadio)
 		self.Bind(wx.EVT_CHOICE, self.onAudioFormatChanged, self.audioFormat)
@@ -183,7 +204,7 @@ class DownloadDialog(wx.Dialog):
 	def onBrowse(self, event):
 		currentPath = self.outputCtrl.GetValue().strip()
 		dialogArgs = {
-			"message": _("İndirilecek klasörü seç"),
+			"message": _("Select download folder"),
 			"style": wx.DD_DEFAULT_STYLE | wx.DD_DIR_MUST_EXIST,
 		}
 		if os.path.isdir(currentPath):
@@ -218,14 +239,14 @@ class DownloadDialog(wx.Dialog):
 
 	def startUpdater(self, event=None):
 		if self.isWorkerActive():
-			wx.MessageBox(_("Başka bir işlem devam ediyor."), _("İşlem sürüyor"), wx.OK | wx.ICON_WARNING, self)
+			wx.MessageBox(_("Another operation is in progress."), _("Operation in progress"), wx.OK | wx.ICON_WARNING, self)
 			return
 		if not os.path.isfile(YTDLP_EXE):
-			self.setStatus(_("yt-dlp.exe bulunamadı."))
+			self.setStatus(_("yt-dlp.exe not found."))
 			return
 		answer = wx.MessageBox(
-			_("yt-dlp güncellenecek ve bu işlem internet bağlantısı kullanacaktır. Devam etmek istiyor musunuz?"),
-			_("yt-dlp güncelle"),
+			_("yt-dlp will be updated using your internet connection. Do you want to continue?"),
+			_("Update yt-dlp"),
 			wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
 			self,
 		)
@@ -235,7 +256,7 @@ class DownloadDialog(wx.Dialog):
 
 	def runUpdater(self):
 		self.setBusy(True)
-		self.setStatus(_("yt-dlp güncelleniyor..."), pulse=True)
+		self.setStatus(_("Updating yt-dlp..."), pulse=True)
 		self.worker = threading.Thread(target=self.runProcess, args=([YTDLP_EXE, "-U"], True), daemon=True)
 		self.worker.start()
 
@@ -290,11 +311,11 @@ class DownloadDialog(wx.Dialog):
 			return
 		versionParts = lambda value: tuple(int(part) for part in re.findall(r"\d+", value)[:4])
 		if versionParts(latest) <= versionParts(current):
-			self.setStatus(_("Hazır"), 0, _("yt-dlp güncel: %s") % current)
+			self.setStatus(_("Ready"), 0, _("yt-dlp is up to date: %s") % current)
 			return
 		answer = wx.MessageBox(
-			_("Yeni bir yt-dlp sürümü mevcut: %s (yüklü: %s). Şimdi güncellensin mi?") % (latest, current),
-			_("yt-dlp güncellemesi mevcut"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION, self,
+			_("A new yt-dlp version is available: %s (installed: %s). Update now?") % (latest, current),
+			_("yt-dlp update available"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION, self,
 		)
 		if answer == wx.YES and not self.isWorkerActive():
 			self.runUpdater()
@@ -305,23 +326,23 @@ class DownloadDialog(wx.Dialog):
 		url = self.urlCtrl.GetValue().strip()
 		outputDir = self.outputCtrl.GetValue().strip()
 		if not url:
-			wx.MessageBox(_("Lütfen indirilecek video veya oynatma listesi adresini yazın."), _("Eksik bilgi"), wx.OK | wx.ICON_WARNING, self)
+			wx.MessageBox(_("Please enter the URL of the video or playlist to download."), _("Missing information"), wx.OK | wx.ICON_WARNING, self)
 			return
 		if not outputDir:
-			wx.MessageBox(_("Lütfen Klasör seç düğmesiyle hedef klasörü seçin."), _("Eksik bilgi"), wx.OK | wx.ICON_WARNING, self)
+			wx.MessageBox(_("Please select the destination folder using the Select folder button."), _("Missing information"), wx.OK | wx.ICON_WARNING, self)
 			return
 		if not os.path.isdir(outputDir):
-			wx.MessageBox(_("Seçilen hedef klasör bulunamadı."), _("Eksik bilgi"), wx.OK | wx.ICON_WARNING, self)
+			wx.MessageBox(_("The selected destination folder was not found."), _("Missing information"), wx.OK | wx.ICON_WARNING, self)
 			return
 		missing = [name for name, path in (("yt-dlp.exe", YTDLP_EXE), ("ffmpeg.exe", FFMPEG_EXE), ("ffprobe.exe", FFPROBE_EXE), ("deno.exe", DENO_EXE)) if not os.path.isfile(path)]
 		if missing:
-			wx.MessageBox(_("Eksik bağımlılık: %s") % ", ".join(missing), _("Eksik bağımlılık"), wx.OK | wx.ICON_ERROR, self)
+			wx.MessageBox(_("Missing dependency: %s") % ", ".join(missing), _("Missing dependency"), wx.OK | wx.ICON_ERROR, self)
 			return
 
 		saveOutputDirectory(outputDir)
 		command = self.buildCommand(url, outputDir)
 		self.setBusy(True)
-		self.setStatus(_("İndirme başlatılıyor..."), 0)
+		self.setStatus(_("Starting download..."), 0)
 		self.worker = threading.Thread(target=self.runProcess, args=(command, False), daemon=True)
 		self.worker.start()
 
@@ -403,11 +424,11 @@ class DownloadDialog(wx.Dialog):
 			elif returnCode == 0:
 				wx.CallAfter(self.finishUpdate)
 			else:
-				message = _("Güncelleme tamamlanamadı.") if isUpdate else _("İndirme başarısız oldu.")
+				message = _("The update could not be completed.") if isUpdate else _("Download failed.")
 				wx.CallAfter(self.showProcessError, message, errorLines)
 		except Exception as exc:
 			if not self.closed:
-				wx.CallAfter(self.showProcessError, _("İşlem başlatılamadı."), [str(exc)])
+				wx.CallAfter(self.showProcessError, _("The operation could not be started."), [str(exc)])
 		finally:
 			self.process = None
 			if not self.closed:
@@ -421,15 +442,15 @@ class DownloadDialog(wx.Dialog):
 			if percent != self.lastProgress:
 				self.lastProgress = percent
 				etaMatch = re.search(r"\bETA\s+([^\s]+)", line)
-				detail = _("Kalan süre: %s") % etaMatch.group(1) if etaMatch else ""
-				wx.CallAfter(self.setStatus, _("İndiriliyor: yüzde %d") % percent, percent, detail)
+				detail = _("Time remaining: %s") % etaMatch.group(1) if etaMatch else ""
+				wx.CallAfter(self.setStatus, _("Downloading: %d percent") % percent, percent, detail)
 			return
 		stages = (
-			("[Merger]", _("Video ve ses birleştiriliyor...")),
-			("[ExtractAudio]", _("Ses dönüştürülüyor...")),
-			("[VideoConvertor]", _("Video dönüştürülüyor...")),
-			("[Metadata]", _("Medya bilgileri ekleniyor...")),
-			("[EmbedThumbnail]", _("Kapak görseli ekleniyor...")),
+			("[Merger]", _("Merging video and audio...")),
+			("[ExtractAudio]", _("Converting audio...")),
+			("[VideoConvertor]", _("Converting video...")),
+			("[Metadata]", _("Adding media metadata...")),
+			("[EmbedThumbnail]", _("Embedding cover art...")),
 		)
 		for marker, status in stages:
 			if marker in line:
@@ -442,29 +463,29 @@ class DownloadDialog(wx.Dialog):
 		# Ham konsol çıktısını göstermeden yaygın hataları anlaşılır hale getir.
 		combined = " ".join(outputLines).lower()
 		if "unsupported url" in combined:
-			detail = _("Bu adres yt-dlp tarafından desteklenmiyor.")
+			detail = _("This URL is not supported by yt-dlp.")
 		elif "video unavailable" in combined or "not available" in combined:
-			detail = _("İçerik kullanılamıyor veya seçilen biçim bulunamadı.")
+			detail = _("The content is unavailable or the selected format was not found.")
 		elif "private video" in combined or "login" in combined or "sign in" in combined:
-			detail = _("Bu içerik oturum açma veya erişim izni gerektiriyor.")
+			detail = _("This content requires login or access permission.")
 		elif "network" in combined or "timed out" in combined or "unable to download" in combined:
-			detail = _("Ağ bağlantısı kurulamadı. İnternet bağlantınızı kontrol edin.")
+			detail = _("Could not establish a network connection. Check your internet connection.")
 		else:
-			detail = _("Adresi, internet bağlantısını ve seçilen biçimi kontrol edin.")
+			detail = _("Check the URL, internet connection and selected format.")
 		self.setStatus(message, 0, detail)
-		wx.MessageBox(message + "\n\n" + detail, _("İşlem başarısız"), wx.OK | wx.ICON_ERROR, self)
+		wx.MessageBox(message + "\n\n" + detail, _("Operation failed"), wx.OK | wx.ICON_ERROR, self)
 
 	def finishDownload(self):
-		self.showCompletion(_("İndirme tamamlandı."))
+		self.showCompletion(_("Download completed."))
 
 	def finishUpdate(self):
-		self.showCompletion(_("yt-dlp güncellemesi tamamlandı."))
+		self.showCompletion(_("yt-dlp update completed."))
 
 	def showCompletion(self, message):
 		if self.closed:
 			return
 		self.setStatus(message, 100)
-		wx.MessageBox(message, _("Tamamlandı"), wx.OK | wx.ICON_INFORMATION, self)
+		wx.MessageBox(message, _("Completed"), wx.OK | wx.ICON_INFORMATION, self)
 
 	def isProcessRunning(self):
 		return self.process is not None and self.process.poll() is None
@@ -517,8 +538,8 @@ class DownloadDialog(wx.Dialog):
 	def onClose(self, event):
 		if self.isWorkerActive():
 			answer = wx.MessageBox(
-				_("Bir işlem devam ediyor. İşlemi durdurup pencereyi kapatmak istiyor musunuz?"),
-				_("İşlem sürüyor"),
+				_("An operation is in progress. Do you want to stop it and close the window?"),
+				_("Operation in progress"),
 				wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
 				self,
 			)
@@ -528,7 +549,7 @@ class DownloadDialog(wx.Dialog):
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-	scriptCategory = _("Video ve Ses İndirici")
+	scriptCategory = _("Video and Audio Downloader")
 
 	def __init__(self):
 		super().__init__()
@@ -542,7 +563,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if self._terminated:
 			return
 		toolsMenu = gui.mainFrame.sysTrayIcon.toolsMenu
-		self.menuItem = toolsMenu.Append(wx.ID_ANY, _("Video veya ses indir..."))
+		self.menuItem = toolsMenu.Append(wx.ID_ANY, _("Download video or audio..."))
 		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onMenuItem, self.menuItem)
 
 	def terminate(self):
@@ -567,16 +588,28 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if self.dialog is dialog:
 			self.dialog = None
 
+	def announceCredit(self, dialog):
+		if not self._terminated and self.dialog is dialog and not dialog.closed:
+			ui.message("תורגם לעברית על ידי ערן אוזן")
+
 	def showDialog(self):
 		if self.dialog and not self.dialog.closed:
 			self.dialog.Raise()
 			self.dialog.SetFocus()
 			return
-		self.dialog = DownloadDialog(gui.mainFrame, self.onDialogDestroyed)
-		self.dialog.Show()
+		if self._terminated:
+			return
+		gui.mainFrame.prePopup()
+		try:
+			self.dialog = DownloadDialog(gui.mainFrame, self.onDialogDestroyed)
+			self.dialog.Show()
+		finally:
+			gui.mainFrame.postPopup()
+		if languageHandler.getLanguage().replace("-", "_").split("_")[0].lower() in ("he", "iw"):
+			wx.CallLater(300, self.announceCredit, self.dialog)
 
 	@scriptHandler.script(
-		description=_("Video ve Ses İndirici penceresini açar"),
+		description=_("Opens the Video and Audio Downloader window"),
 		gesture="kb:NVDA+shift+y",
 	)
 	def script_openDownloader(self, gesture):

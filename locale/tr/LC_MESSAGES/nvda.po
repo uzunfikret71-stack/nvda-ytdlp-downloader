@@ -1,0 +1,210 @@
+# Turkish translations for ytdlpDownloader.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the ytdlpDownloader
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ytdlpDownloader 1.2.6\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-14 09:02+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: tr\n"
+"Language-Team: tr <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Video and Audio Downloader"
+msgstr "Video ve Ses İndirici"
+
+msgid "Video or playlist URL:"
+msgstr "Video veya oynatma listesi adresi:"
+
+msgid "Download type"
+msgstr "İndirme türü"
+
+msgid "Download as video"
+msgstr "Video olarak indir"
+
+msgid "Download as audio"
+msgstr "Ses olarak indir"
+
+msgid "Video format:"
+msgstr "Video biçimi:"
+
+msgid "Best video (prefer mp4)"
+msgstr "En iyi video (mp4 tercih et)"
+
+msgid "Best video (original)"
+msgstr "En iyi video (orijinal)"
+
+msgid "Audio format:"
+msgstr "Ses biçimi:"
+
+msgid "Best audio (excluding webm)"
+msgstr "En iyi ses (webm hariç)"
+
+msgid "Best audio (original)"
+msgstr "En iyi ses (orijinal)"
+
+msgid "Audio file options"
+msgstr "Ses dosyası seçenekleri"
+
+msgid "Add media metadata such as title and artist to the file"
+msgstr "Başlık, sanatçı ve benzeri medya bilgilerini dosyaya ekle"
+
+msgid "Embed the video thumbnail as cover art in the audio file"
+msgstr "Video küçük resmini ses dosyasına kapak görseli olarak ekle"
+
+msgid "Select folder..."
+msgstr "Klasör seç..."
+
+msgid "Download folder:"
+msgstr "İndirilecek klasör:"
+
+msgid "Operation status"
+msgstr "İşlem durumu"
+
+msgid "Ready"
+msgstr "Hazır"
+
+msgid "Start download"
+msgstr "İndirmeyi başlat"
+
+msgid "Update yt-dlp"
+msgstr "yt-dlp güncelle"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Select download folder"
+msgstr "İndirilecek klasörü seç"
+
+msgid "Another operation is in progress."
+msgstr "Başka bir işlem devam ediyor."
+
+msgid "Operation in progress"
+msgstr "İşlem sürüyor"
+
+msgid "yt-dlp.exe not found."
+msgstr "yt-dlp.exe bulunamadı."
+
+msgid ""
+"yt-dlp will be updated using your internet connection. Do you want to "
+"continue?"
+msgstr ""
+"yt-dlp güncellenecek ve bu işlem internet bağlantısı kullanacaktır. Devam"
+" etmek istiyor musunuz?"
+
+msgid "Updating yt-dlp..."
+msgstr "yt-dlp güncelleniyor..."
+
+#, python-format
+msgid "yt-dlp is up to date: %s"
+msgstr "yt-dlp güncel: %s"
+
+#, python-format
+msgid "A new yt-dlp version is available: %s (installed: %s). Update now?"
+msgstr "Yeni bir yt-dlp sürümü mevcut: %s (yüklü: %s). Şimdi güncellensin mi?"
+
+msgid "yt-dlp update available"
+msgstr "yt-dlp güncellemesi mevcut"
+
+msgid "Please enter the URL of the video or playlist to download."
+msgstr "Lütfen indirilecek video veya oynatma listesi adresini yazın."
+
+msgid "Missing information"
+msgstr "Eksik bilgi"
+
+msgid "Please select the destination folder using the Select folder button."
+msgstr "Lütfen Klasör seç düğmesiyle hedef klasörü seçin."
+
+msgid "The selected destination folder was not found."
+msgstr "Seçilen hedef klasör bulunamadı."
+
+#, python-format
+msgid "Missing dependency: %s"
+msgstr "Eksik bağımlılık: %s"
+
+msgid "Missing dependency"
+msgstr "Eksik bağımlılık"
+
+msgid "Starting download..."
+msgstr "İndirme başlatılıyor..."
+
+msgid "The update could not be completed."
+msgstr "Güncelleme tamamlanamadı."
+
+msgid "Download failed."
+msgstr "İndirme başarısız oldu."
+
+msgid "The operation could not be started."
+msgstr "İşlem başlatılamadı."
+
+#, python-format
+msgid "Time remaining: %s"
+msgstr "Kalan süre: %s"
+
+#, python-format
+msgid "Downloading: %d percent"
+msgstr "İndiriliyor: yüzde %d"
+
+msgid "Merging video and audio..."
+msgstr "Video ve ses birleştiriliyor..."
+
+msgid "Converting audio..."
+msgstr "Ses dönüştürülüyor..."
+
+msgid "Converting video..."
+msgstr "Video dönüştürülüyor..."
+
+msgid "Adding media metadata..."
+msgstr "Medya bilgileri ekleniyor..."
+
+msgid "Embedding cover art..."
+msgstr "Kapak görseli ekleniyor..."
+
+msgid "This URL is not supported by yt-dlp."
+msgstr "Bu adres yt-dlp tarafından desteklenmiyor."
+
+msgid "The content is unavailable or the selected format was not found."
+msgstr "İçerik kullanılamıyor veya seçilen biçim bulunamadı."
+
+msgid "This content requires login or access permission."
+msgstr "Bu içerik oturum açma veya erişim izni gerektiriyor."
+
+msgid "Could not establish a network connection. Check your internet connection."
+msgstr "Ağ bağlantısı kurulamadı. İnternet bağlantınızı kontrol edin."
+
+msgid "Check the URL, internet connection and selected format."
+msgstr "Adresi, internet bağlantısını ve seçilen biçimi kontrol edin."
+
+msgid "Operation failed"
+msgstr "İşlem başarısız"
+
+msgid "Download completed."
+msgstr "İndirme tamamlandı."
+
+msgid "yt-dlp update completed."
+msgstr "yt-dlp güncellemesi tamamlandı."
+
+msgid "Completed"
+msgstr "Tamamlandı"
+
+msgid "An operation is in progress. Do you want to stop it and close the window?"
+msgstr ""
+"Bir işlem devam ediyor. İşlemi durdurup pencereyi kapatmak istiyor "
+"musunuz?"
+
+msgid "Download video or audio..."
+msgstr "Video veya ses indir..."
+
+msgid "Opens the Video and Audio Downloader window"
+msgstr "Video ve Ses İndirici penceresini açar"
+
